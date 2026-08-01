@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>महाराष्ट्र वेदर ऐप</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 440px;
+            color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        /* Input Form for Name */
+        .name-section {
+            display: block;
+        }
+
+        .name-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #38ef7d;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-group input {
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-main {
+            border: none;
+            outline: none;
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 12px rgba(56, 239, 125, 0.4);
+        }
+
+        /* Weather Main Container (Hidden initially) */
+        .weather-section {
+            display: none;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .welcome-box h2 {
+            font-size: 1.2rem;
+            color: #38ef7d;
+        }
+
+        .select-box {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .select-box select {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(15, 32, 39, 0.85);
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .select-box select option {
+            background: #112229;
+            color: #ffffff;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 6px 8px 6px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #ffffff;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .weather-info {
+            display: none;
+        }
+
+        .weather-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+        }
+
+        .temp {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        /* Admin / Backend View Section */
+        .admin-btn {
+            margin-top: 20px;
+            background: transparent;
+            border: 1px border rgba(255, 255, 255, 0.3);
+            color: #888;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <div class="name-section" id="nameSection">
+            <h2>Welcome!</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 15px; color: #cbd5e1;">कृपया अपना नाम दर्ज करें:</p>
+            <div class="input-group">
+                <input type="text" id="userNameInput" placeholder="आपका नाम (Enter Name)...">
+                <button class="btn-main" id="saveNameBtn">आगे बढ़ें (Continue)</button>
+            </div>
+        </div>
+
+        <div class="weather-section" id="weatherSection">
+            <div class="welcome-box">
+                <h2 id="welcomeText">Welcome!</h2>
+            </div>
+
+            <div class="select-box">
+                <select id="citySelect">
+                    <option value="">-- महाराष्ट्र का शहर चुनें --</option>
+                    <option value="Pune">Pune (पुणे)</option>
+                    <option value="Mumbai">Mumbai (मुंबई)</option>
+                    <option value="Nagpur">Nagpur (नागपुर)</option>
+                    <option value="Nashik">Nashik (नासिक)</option>
+                    <option value="Solapur">Solapur (सोलापुर)</option>
+                    <option value="Kolhapur">Kolhapur (कोल्हापुर)</option>
+                    <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                </select>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="या शहर टाइप करें...">
+                <button class="btn-main" id="searchBtn" style="padding: 8px 18px; font-size: 0.85rem;">खोजें</button>
+            </div>
+
+            <div class="weather-info" id="weatherInfo">
+                <img id="weatherIcon" class="weather-icon" src="" alt="Icon">
+                <div id="temp" class="temp">--°C</div>
+                <div id="cityName" style="font-size: 1.4rem; font-weight: 500;">City</div>
+                <div id="condition" style="color: #cbd5e1; margin-bottom: 15px;">Condition</div>
+
+                <div class="details-grid">
+                    <div>
+                        <span style="font-size: 0.8rem; color: #94a3b8;">नमी (Humidity)</span>
+                        <div id="humidity" style="font-weight: 600;">--%</div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.8rem; color: #94a3b8;">हवा की गति</span>
+                        <div id="windSpeed" style="font-weight: 600;">-- km/h</div>
+                    </div>
+                </div>
+            </div>
+            
+            <p id="errorMsg" style="color: #ff6b6b; display: none; margin-top: 10px;"></p>
+        </div>
+
+    </div>
+
+    <script>
+        const apiKey = "d69d7709bd354aafaf332000260108";
+
+        const nameSection = document.getElementById("nameSection");
+        const weatherSection = document.getElementById("weatherSection");
+        const userNameInput = document.getElementById("userNameInput");
+        const saveNameBtn = document.getElementById("saveNameBtn");
+        const welcomeText = document.getElementById("welcomeText");
+
+        // Save User Name & Save in List (Backend Logic Simulation)
+        saveNameBtn.addEventListener("click", () => {
+            const name = userNameInput.value.trim();
+            if (name === "") {
+                alert("कृपया अपना नाम लिखें!");
+                return;
+            }
+
+            // 1. Get existing user list from LocalStorage
+            let userList = JSON.parse(localStorage.getItem("weather_app_users")) || [];
+
+            // 2. Add new user with timestamp
+            userList.push({
+                name: name,
+                time: new Date().toLocaleString()
+            });
+
+            // 3. Save back to LocalStorage (Backend Data Store)
+            localStorage.setItem("weather_app_users", JSON.stringify(userList));
+
+            // 4. Update UI
+            welcomeText.innerText = `Welcome, ${name}! 👋`;
+            nameSection.style.display = "none";
+            weatherSection.style.display = "block";
+
+            // Show default weather
+            getWeather("Pune");
+        });
+
+        // Weather Logic
+        const citySelect = document.getElementById("citySelect");
+        const cityInput = document.getElementById("cityInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const weatherInfo = document.getElementById("weatherInfo");
+        const errorMsg = document.getElementById("errorMsg");
+
+        citySelect.addEventListener("change", () => {
+            if (citySelect.value !== "") {
+                cityInput.value = citySelect.value;
+                getWeather(citySelect.value);
+            }
+        });
+
+        async function getWeather(city) {
+            if (!city.trim()) return;
+            errorMsg.style.display = "none";
+
+            try {
+                const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(city)}`);
+                if (!response.ok) throw new Error("City not found");
+
+                const data = await response.json();
+
+                document.getElementById("cityName").textContent = `${data.location.name}, ${data.location.region}`;
+                document.getElementById("temp").textContent = `${Math.round(data.current.temp_c)}°C`;
+                document.getElementById("condition").textContent = data.current.condition.text;
+                document.getElementById("humidity").textContent = `${data.current.humidity}%`;
+                document.getElementById("windSpeed").textContent = `${data.current.wind_kph} km/h`;
+                document.getElementById("weatherIcon").src = `https:${data.current.condition.icon}`;
+
+                weatherInfo.style.display = "block";
+            } catch (error) {
+                weatherInfo.style.display = "none";
+                errorMsg.textContent = "शहर नहीं मिला! कृपया सही नाम लिखें।";
+                errorMsg.style.display = "block";
+            }
+        }
+
+        searchBtn.addEventListener("click", () => getWeather(cityInput.value));
+    </script>
+</body>
+</html>
